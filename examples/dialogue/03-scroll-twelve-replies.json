@@ -1,0 +1,122 @@
+{
+  "root": "start",
+  "nodes": {
+    "start": {
+      "id": "start",
+      "npcText": "Scroll test\n\nThis step has twelve reply buttons—the maximum per step in Interactive NPCs.\n\nUse the reply list scrollbar if your window is short.",
+      "delay": 0,
+      "typewriter": true,
+      "condition": "",
+      "responses": [
+        {
+          "id": "r01",
+          "text": "Option 01 — Supplies checklist",
+          "target": "",
+          "action": "close",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        },
+        {
+          "id": "r02",
+          "text": "Option 02 — Gate codes",
+          "target": "",
+          "action": "close",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        },
+        {
+          "id": "r03",
+          "text": "Option 03 — Radio shift log",
+          "target": "",
+          "action": "close",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        },
+        {
+          "id": "r04",
+          "text": "Option 04 — Clinic roster",
+          "target": "",
+          "action": "close",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        },
+        {
+          "id": "r05",
+          "text": "Option 05 — Fuel depot note",
+          "target": "",
+          "action": "close",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        },
+        {
+          "id": "r06",
+          "text": "Option 06 — Scout route map",
+          "target": "",
+          "action": "close",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        },
+        {
+          "id": "r07",
+          "text": "Option 07 — Evac bulletin",
+          "target": "",
+          "action": "close",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        },
+        {
+          "id": "r08",
+          "text": "Option 08 — Hydro leak flag",
+          "target": "",
+          "action": "close",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        },
+        {
+          "id": "r09",
+          "text": "Option 09 — Convoy timetable",
+          "target": "",
+          "action": "close",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        },
+        {
+          "id": "r10",
+          "text": "Option 10 — Morale chalk wall",
+          "target": "",
+          "action": "close",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        },
+        {
+          "id": "r11",
+          "text": "Option 11 — Cold storage seal",
+          "target": "",
+          "action": "close",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        },
+        {
+          "id": "r12",
+          "text": "Option 12 — Close archive drawer",
+          "target": "",
+          "action": "close",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,95 @@
+version=1
+id=3727050776
+title=[B41] Interactive NPCs
+description=[h1]Interactive NPCs[/h1]
+description=
+description=This mod lets you turn [b]normal map objects[/b] (mannequins, furniture, signs, machines, decorations...) into [b]talk spots[/b]. There is [b]no walking NPC[/b]: the object never moves. The game only knows this object can open a [b]dialogue window[/b] with text and answer buttons. Data is saved on the server (or in solo). Range and player access are checked before Talk works.
+description=
+description=[h1]Main ideas (short)[/h1]
+description=[list]
+description=[*][b]Anchor[/b] = one world object you selected. That object is the "body" of the NPC in the world.
+description=[*][b]Dialogue tree[/b] = many [b]steps[/b]. Each step has NPC text and a list of player [b]replies[/b]. Replies can jump to another step, close talk, or go back toward the start.
+description=[*][b]Picture in the UI[/b] = optional portrait (image path or sprite), outfit model picture, or a saved avatar preset-only inside the talk window.
+description=[*][b]Persist[/b] = your NPC records are saved as JSON files with the save's mod data folder.
+description=[/list]
+description=
+description=[h1]For players[/h1]
+description=[list]
+description=[*][b]Right-click[/b] a valid object > [b]Talk[/b]. If several NPCs use the same tile, the menu can show names or positions so you choose the right one on the tile.
+description=[*]Talk only works when you are [b]close enough[/b], the NPC is [b]enabled[/b] and [b]visible[/b], and your [b]access level[/b] is high enough (default everybody can access NPC's).
+description=[*]Read scrolling [b]dialogue history[/b]. Pick answers from a [b]big list of buttons[/b] inside the window (long lists scroll-no messy overflow).
+description=[*]See whichever [b]face / model preview[/b] the admin configured (portrait, 3D outfit preview, or 3D avatar preset).
+description=[/list]
+description=
+description=[h1]For admins[/h1]
+description=[list]
+description=[*]Open [b]Interactive NPCs Manager[/b] from the [b]Dock Menu[/b] added by [b]ElyonLib[/b]. The dock uses a small NPC-style icon.
+description=[*][b]Create[/b]: mark an object on the map as a new NPC, or use the context menu when you point at objects already linked.
+description=[*]Set [b]name[/b], on/off, who can see the NPC in lists, [b]how many tiles[/b] away Talk works, and minimum [b]access level[/b].
+description=[*]Set [b]avatar[/b]: none, portrait ([b]UI image[/b] under [i]media/ui/…[/i] or a [b]sprite[/b] name), outfit style, or a full [b]avatar preset[/b] you built in the preset window.
+description=[*]Write [b]dialogue[/b] in the editor: steps, replies, where each reply goes. You can [b]export[/b] or [b]import[/b] JSON for big edits, or [b]reset tree[/b] to a simple starter.
+description=[*][b]Teleport[/b] jumps you to the selected NPC's saved map spot (good for testing/fast travel to the NPC).
+description=[*][b]Save[/b] sends data to the host or solo save. [b]Refresh[/b] reloads what other admins changed in multiplayer.
+description=[/list]
+description=
+description=[h1]What you get[/h1]
+description=[list]
+description=[*][b]Saved NPC list[/b] per world; multiplayer keeps clients in line with the host.
+description=[*][b]Portrait mode toggle[/b]: UI texture path (e.g.: [i]media/ui/npc_portrait.png[/i]) or in-game sprite name (e.g.: appliances_com_01_72).
+description=[*][b]Typewriter[/b] text speed and optional [b]sounds[/b] when talk opens or when you click a reply.
+description=[*][b]Rules[/b]: distance check, clear messages if you are too far or blocked, enable/visible toggles without deleting the NPC file.
+description=[/list]
+description=
+description=[h1]What this mod does [i]not[/i] do[/h1]
+description=[list]
+description=[*]No AI walk, no combat, no inventory trade, no quest engine, no followers, no vehicles, no schedules. The object stays a static map piece.
+description=[*]You design [b]text and button flow[/b] only. Any "quest feel" comes from your writing and how you link steps-not from a built-in quest system.
+description=[/list]
+description=
+description=[h1]Save files[/h1]
+description=Data lives in the mod's Lua save area: one index file plus one JSON file per NPC (folder name [i]InteractiveNPCs[/i] in Zomboid/Lua folder). Before you paste huge JSON imports while the game is writing, [b]make a backup[/b].
+description=
+description=[h1]Example dialogue JSON (copy from GitHub)[/h1]
+description=Paste the file text into Manager [i]Import / export JSON[/i], then [b]Import tree[/b], then [b]Save[/b] your NPC before testing Talk in-game.
+description=[list]
+description=[*][url=https://github.com/eI1on/pz-interactive-npcs/raw/main/examples/dialogue/01-minimal.json]01-minimal.json[/url] - one greeting plus a single goodbye (smallest smoke test).
+description=[*][url=https://github.com/eI1on/pz-interactive-npcs/raw/main/examples/dialogue/02-showcase-demo-tree.json]02-showcase-demo-tree.json[/url] - hub menu: [i]target[/i], [i]close[/i], [i]back[/i] (root), [i]playerText[/i] vs button text, long text, typewriter OFF step.
+description=[*][url=https://github.com/eI1on/pz-interactive-npcs/raw/main/examples/dialogue/03-scroll-twelve-replies.json]03-scroll-twelve-replies.json[/url] - [b]twelve[/b] replies on one step so you can preview scroll behavior (mod cap).
+description=[/list]
+description=Browsable HTML view: [url=https://github.com/eI1on/pz-interactive-npcs/tree/main/examples/dialogue]examples/dialogue on GitHub[/url].
+description=
+description=[h1]Want quests—not only talk windows?[/h1]
+description=Interactive NPCs is [b]dialogue + branching buttons[/b] on objects. It does not ship items, scripted tasks, factions, cinematics, or a quest tracker.
+description=If you want scripted quests and tasks beyond talk windows, check out Oneline's [b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2793385743]SSR: Quest System[/url][/b]. It targets complex nonlinear dialogue, scripted steps, multiple endings, and an expandable command layer (solo and multiplayer). Interactive NPCs only supplies object dialogue ([b]no bundled SSR integration[/b]).
+description=
+description=[h1]Requirements[/h1]
+description=[list]
+description=[*][b]ElyonLib (Build 41)[/b]-load it [b]above[/b] Interactive NPCs. ElyonLib provides the dock menu, UI theme/layout helpers, and JSON helpers.
+description=[/list]
+description=
+description=[hr][/hr]
+description=[h1]FAQ[/h1]
+description=
+description=[h2]Does it spawn a person on the map?[/h2]
+description=No. Talk is tied to the object you bound. Pictures and 3D previews show only inside the talk window-not a walker on the sidewalk.
+description=
+description=[h2]Can two NPCs use one tile?[/h2]
+description=Yes. The right-click menu can list them; labels may show coords to tell them apart.
+description=
+description=[h2]Do I need a new save for multiplayer?[/h2]
+description=No. Add the mod mid-save normally and ElyonLib loads first.
+description=
+description=[hr][/hr]
+description=[i][b]Developer Note:[/b] This mod is in development, featuring the latest improvements and experimental features. While thoroughly tested, some features may be refined in future stable releases.[/i]
+description=
+description=This mod was commissioned by Kuma Khan from [b]Club Oasis[/b] community. I'm open to new commissions - contact me on Discord [b].ely0n[/b] or find me in the PZ Modding Discord.
+description=
+description=[url=https://discord.gg/asA9BuAasd] [img]https://raw.githubusercontent.com/eI1on/workshop_resources/main/workshop_images/Workshop_Desc_PZ_Modding_Disc.png[/img] [/url]
+description=[img]https://imgur.com/eZp8dXD.png[/img]
+description=[url=https://github.com/eI1on/pz-interactive-npcs][img]https://raw.githubusercontent.com/eI1on/workshop_resources/main/workshop_images/Workshop_Desc_Github_Banner.png[/img][/url][url=https://ko-fi.com/ely0n][img]https://raw.githubusercontent.com/eI1on/workshop_resources/main/workshop_images/Workshop_Desc_Kofi.png[/img][/url]
+description=[quote=author]
+description=Permissions under TIS [url=https://theindiestone.com/forums/index.php?/topic/2530-mod-permissions/]Mod Policy (On Lockdown)[/url]. This mod cannot be altered or republished elsewhere without consent.
+description=[/quote]
+description=[url=http://theindiestone.com/forums/index.php/topic/2530-mod-permissions/?p=36479][img]https://raw.githubusercontent.com/eI1on/workshop_resources/main/mod_permissions_images/on_lockdown.png[/img][/url]
+tags=Build 41;Framework;Interface;Misc;Multiplayer;Realistic;Textures
+visibility=public

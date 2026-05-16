@@ -1,0 +1,266 @@
+{
+  "root": "start",
+  "nodes": {
+    "start": {
+      "id": "start",
+      "npcText": "Welcome to the Interactive NPCs demo.\n\nThis object only opens text and buttons-there is no walking character.\n\nPick a demo topic, or leave.",
+      "delay": 0,
+      "typewriter": true,
+      "condition": "",
+      "responses": [
+        {
+          "id": "to_hub",
+          "text": "Show me the demos.",
+          "target": "demo_hub",
+          "action": "",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        },
+        {
+          "id": "leave_start",
+          "text": "Leave.",
+          "target": "",
+          "action": "close",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        }
+      ]
+    },
+    "demo_hub": {
+      "id": "demo_hub",
+      "npcText": "Demo hub\n\n- Routing uses Target to jump between dialogue steps.\n- Action Close exits the window.\n- Action Back jumps to the root step (here: \"start\").\n- Player text can differ from the button label.",
+      "delay": 0,
+      "typewriter": true,
+      "condition": "",
+      "responses": [
+        {
+          "id": "hub_routing",
+          "text": "Routing (target jumps)",
+          "target": "routing_intro",
+          "action": "",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        },
+        {
+          "id": "hub_player_text",
+          "text": "Player line vs button text",
+          "target": "player_demo",
+          "action": "",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        },
+        {
+          "id": "hub_long",
+          "text": "Long NPC message",
+          "target": "long_npc",
+          "action": "",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        },
+        {
+          "id": "hub_tw_off",
+          "text": "Typewriter OFF (instant text)",
+          "target": "tw_off_demo",
+          "action": "",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        },
+        {
+          "id": "hub_back_root",
+          "text": "Back to welcome (uses Back action)",
+          "target": "",
+          "action": "back",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        },
+        {
+          "id": "hub_close",
+          "text": "Close window.",
+          "target": "",
+          "action": "close",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        }
+      ]
+    },
+    "routing_intro": {
+      "id": "routing_intro",
+      "npcText": "You arrived here by Target.\n\nNext step jumps again. After that you can use Back to return to the root step.",
+      "delay": 0,
+      "typewriter": true,
+      "condition": "",
+      "responses": [
+        {
+          "id": "go_nested",
+          "text": "Continue to nested step.",
+          "target": "nested_b",
+          "action": "",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        },
+        {
+          "id": "routing_close",
+          "text": "Exit talk.",
+          "target": "",
+          "action": "close",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        },
+        {
+          "id": "routing_hub",
+          "text": "Return to demo hub.",
+          "target": "demo_hub",
+          "action": "",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        }
+      ]
+    },
+    "nested_b": {
+      "id": "nested_b",
+      "npcText": "Nested step reached.\n\nBack action sends players to the tree root (start). Target can send them anywhere you define.",
+      "delay": 0,
+      "typewriter": true,
+      "condition": "",
+      "responses": [
+        {
+          "id": "nested_use_back",
+          "text": "Use Back (root).",
+          "target": "",
+          "action": "back",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        },
+        {
+          "id": "nested_hub",
+          "text": "Go to demo hub.",
+          "target": "demo_hub",
+          "action": "",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        },
+        {
+          "id": "nested_close",
+          "text": "Close.",
+          "target": "",
+          "action": "close",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        }
+      ]
+    },
+    "player_demo": {
+      "id": "player_demo",
+      "npcText": "The button label can stay short.\n\nIf Player text is filled in the editor, the scrolling history shows that longer line instead of the button label.",
+      "delay": 0,
+      "typewriter": true,
+      "condition": "",
+      "responses": [
+        {
+          "id": "player_ok",
+          "text": "OK",
+          "target": "player_demo_close",
+          "action": "",
+          "condition": "",
+          "delay": 0,
+          "playerText": "I pressed OK, but this longer line is stored as my reply in history."
+        }
+      ]
+    },
+    "player_demo_close": {
+      "id": "player_demo_close",
+      "npcText": "Check the history panel: your player line should differ from the button word.",
+      "delay": 0,
+      "typewriter": true,
+      "condition": "",
+      "responses": [
+        {
+          "id": "player_done",
+          "text": "Back to hub.",
+          "target": "demo_hub",
+          "action": "",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        },
+        {
+          "id": "player_leave",
+          "text": "Leave.",
+          "target": "",
+          "action": "close",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        }
+      ]
+    },
+    "long_npc": {
+      "id": "long_npc",
+      "npcText": "Long NPC lines test scrolling history and typewriter speed.\n\nParagraph two: survivors used chalk codes here during outage drills.\n\nParagraph three: nothing here fights or trades-it is story-only unless you bind other mods.\n\nParagraph four: import/export JSON helps when your tree grows beyond what you want to click-build.",
+      "delay": 0,
+      "typewriter": true,
+      "condition": "",
+      "responses": [
+        {
+          "id": "long_hub",
+          "text": "Return to demo hub.",
+          "target": "demo_hub",
+          "action": "",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        },
+        {
+          "id": "long_close",
+          "text": "Close.",
+          "target": "",
+          "action": "close",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        }
+      ]
+    },
+    "tw_off_demo": {
+      "id": "tw_off_demo",
+      "npcText": "This step sets typewriter to false.\n\nAll NPC text above should appear at once (no letter crawl). Useful for signage-style bursts.",
+      "delay": 0,
+      "typewriter": false,
+      "condition": "",
+      "responses": [
+        {
+          "id": "tw_hub",
+          "text": "Back to demo hub.",
+          "target": "demo_hub",
+          "action": "",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        },
+        {
+          "id": "tw_close",
+          "text": "Close.",
+          "target": "",
+          "action": "close",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        }
+      ]
+    }
+  }
+}

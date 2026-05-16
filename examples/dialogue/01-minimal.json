@@ -1,0 +1,23 @@
+{
+  "root": "start",
+  "nodes": {
+    "start": {
+      "id": "start",
+      "npcText": "Hello.",
+      "delay": 0,
+      "typewriter": true,
+      "condition": "",
+      "responses": [
+        {
+          "id": "bye",
+          "text": "Goodbye.",
+          "target": "",
+          "action": "close",
+          "condition": "",
+          "delay": 0,
+          "playerText": ""
+        }
+      ]
+    }
+  }
+}
